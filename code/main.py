@@ -1,5 +1,4 @@
 from pathlib import Path
-
 from dataset import load_data, digit_freq,pixel_mean_std
 
 def print_digits_frequencies(train_counts, test_counts):

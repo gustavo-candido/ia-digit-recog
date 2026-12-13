@@ -1,51 +1,28 @@
-import sys
 from pathlib import Path
 
-import numpy as np
-from torchvision.datasets import MNIST
+from dataset import load_data, digit_freq,pixel_mean_std
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+def print_digits_frequencies(train_counts, test_counts):
+    train_total = sum(train_counts)
+    test_total = sum(test_counts)
 
-def load_data():
-    train = MNIST(DATA_DIR, train=True, download=True)
-    test = MNIST(DATA_DIR, train=False, download=True)
-    return train, test
+    print(f"{'digit':>5} {'train':>10} {'%':>10} {'test':>10} {'%':>10}")
+    for digit, (tr, te) in enumerate(zip(train_counts, test_counts)):
+        print(f"{digit:>5} {tr:>10} {tr / train_total:>10.2%} {te:>10} {te / test_total:>10.2%}")
+    print(f"{'total':>5} {train_total:>10} {1:>10.2%} {test_total:>10} {1:>10.2%}")
 
+def summarize_data(train, test):
+    print("== class counts ==")
+    print_digits_frequencies(digit_freq(train), digit_freq(test))
 
-def get_sample(dataset, index):
-    img, label = dataset[index]
-    return np.array(img), label
-
-
-def pixel_color(value, layer):
-    return f"\x1b[{layer};2;{value};{value};{value}m"
-
-
-def render_image(img):
-    lines = []
-    for row in range(0, img.shape[0], 2):
-        top = img[row]
-        bottom = img[row + 1]
-        cells = [
-            pixel_color(t, 38) + pixel_color(b, 48) + "▀"
-            for t, b in zip(top, bottom)
-        ]
-        lines.append("".join(cells) + "\x1b[0m")
-    return "\n".join(lines)
-
-
-def show_sample(dataset, index):
-    img, label = get_sample(dataset, index)
-    print(render_image(img))
-    print(f"index: {index}  label: {label}")
-
+    mean, std = pixel_mean_std(train)
+    print("\n== pixel statistics ==")
+    print(f"mean (norm): {mean:.4f}")
+    print(f"std (norm):  {std:.4f}")
 
 def main():
     train, test = load_data()
-    print(f"train: {len(train)}  test: {len(test)}")
-
-    for index in range(0,5):
-        show_sample(train, index)
+    summarize_data(train, test)
 
 
 if __name__ == "__main__":

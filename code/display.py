@@ -1,6 +1,9 @@
-import torch.nn.functional as F
+import numpy as np
 from pathlib import Path
+from PIL import Image
 from dataset import get_sample
+
+IMG_WIDTH = 28
 
 def pixel_color(value, layer):
     return f"\x1b[{layer};2;{value};{value};{value}m"
@@ -17,9 +20,24 @@ def render_image(img):
         lines.append("".join(cells) + "\x1b[0m")
     return "\n".join(lines)
 
+def save_png(images, path, scale=4, gap=2):
+    white = 255
+    separator = np.full((IMG_WIDTH, gap), white, dtype=np.uint8)
+    columns = []
+    for img in images:
+        columns += [img, separator]
+    strip = np.hstack(columns[:-1])
 
-def print_img(dataset, index):
-    img, label = get_sample(dataset, index)
-    print(render_image(img))
-    print(f"index: {index}  label: {label}")
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    picture = Image.fromarray(strip)
+    picture.resize((strip.shape[1] * scale, strip.shape[0] * scale), Image.NEAREST).save(path)
 
+def print_imgs(dataset, indices, path):
+    samples = [get_sample(dataset, i) for i in indices]
+
+    rendered = [render_image(img).split("\n") for img, _ in samples]
+    for row in zip(*rendered):
+        print("  ".join(row))
+    print("  ".join(f"{label:^{IMG_WIDTH}}" for _, label in samples))
+
+    save_png([img for img, _ in samples], path)

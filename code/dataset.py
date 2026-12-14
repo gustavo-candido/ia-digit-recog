@@ -35,6 +35,9 @@ def get_sample(dataset, index) -> tuple[np.ndarray, str]:
 def digit_freq(dataset) -> list[int]:
     return torch.bincount(dataset.targets, minlength=NUM_CLASSES).tolist()
 
+def first_index_of(dataset, digits) -> list[int]:
+    return [(dataset.targets == digit).nonzero()[0].item() for digit in digits]
+
 def pixel_mean_std(dataset) -> tuple[float, float]:
     white = 255.0
     pixels = dataset.data.float() / white

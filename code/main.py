@@ -1,5 +1,8 @@
 from pathlib import Path
-from dataset import load_data, digit_freq, pixel_mean_std, split_validation_set, ModelDataDTO, DataStatsDTO
+from display import print_imgs
+from dataset import load_data, digit_freq, first_index_of, pixel_mean_std, split_validation_set, ModelDataDTO, DataStatsDTO
+
+IMG_DIR = Path(__file__).resolve().parent.parent / "img"
 
 def print_digits_frequencies(train_counts, test_counts):
     train_total = sum(train_counts)
@@ -35,6 +38,9 @@ def main():
 
     print(f"train: {len(data.train_dataset)}  validation: {len(data.validation_dataset)}  test: {len(data.test_dataset)}\n")
     summarize_data(data.train_dataset, data.test_dataset)
+
+    print()
+    print_imgs(data.train_dataset, first_index_of(data.train_dataset, range(5)), IMG_DIR / "examples.png")
 
 
 if __name__ == "__main__":

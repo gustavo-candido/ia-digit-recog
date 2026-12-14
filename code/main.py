@@ -56,7 +56,7 @@ def main():
     print_imgs(
         dataset=data.train_dataset,
         indices=first_index_of(data.train_dataset, range(5)),
-        output_path=IMG_DIR / "examples.png"
+        path=IMG_DIR / "examples.png"
     )
 
     normalized = ModelDataDTO(

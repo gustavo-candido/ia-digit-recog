@@ -1,6 +1,15 @@
 from pathlib import Path
 from display import print_imgs
-from dataset import load_data, digit_freq, first_index_of, pixel_mean_std, split_validation_set, ModelDataDTO, DataStatsDTO
+from dataset import (
+    load_data,
+    digit_freq,
+    first_index_of,
+    normalize,
+    pixel_mean_std,
+    split_validation_set,
+    ModelDataDTO,
+    DataStatsDTO,
+)
 
 IMG_DIR = Path(__file__).resolve().parent.parent / "img"
 
@@ -37,10 +46,32 @@ def main():
     )
 
     print(f"train: {len(data.train_dataset)}  validation: {len(data.validation_dataset)}  test: {len(data.test_dataset)}\n")
-    summarize_data(data.train_dataset, data.test_dataset)
+
+    summarize_data(
+        test=data.test_dataset,
+        train=data.train_dataset
+    )
 
     print()
-    print_imgs(data.train_dataset, first_index_of(data.train_dataset, range(5)), IMG_DIR / "examples.png")
+    print_imgs(
+        dataset=data.train_dataset,
+        indices=first_index_of(data.train_dataset, range(5)),
+        output_path=IMG_DIR / "examples.png"
+    )
+
+    normalized = ModelDataDTO(
+        normalize(data.train_dataset, stats.mean, stats.std),
+        normalize(data.validation_dataset, stats.mean, stats.std),
+        normalize(data.test_dataset, stats.mean, stats.std),
+    )
+
+    images, labels = normalized.train_dataset.tensors
+    print("\n== after normalization (train) ==")
+    print(f"shape: {tuple(images.shape)}")
+    print(f"mean: {images.mean().item():.4f}")
+    print(f"std:  {images.std().item():.4f}")
+    print(f"min:  {images.min().item():.4f}")
+    print(f"max:  {images.max().item():.4f}")
 
 
 if __name__ == "__main__":

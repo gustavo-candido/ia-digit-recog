@@ -3,6 +3,7 @@ import numpy as np
 import torch
 from dataclasses import dataclass
 from pathlib import Path
+from torch.utils.data import Dataset, TensorDataset
 from torchvision.datasets import MNIST
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -11,9 +12,9 @@ SEED = 673
 
 @dataclass
 class ModelDataDTO:
-    train_dataset: MNIST
-    validation_dataset: MNIST
-    test_dataset: MNIST
+    train_dataset: Dataset
+    validation_dataset: Dataset
+    test_dataset: Dataset
 
 @dataclass
 class DataStatsDTO:
@@ -62,3 +63,9 @@ def split_validation_set(train, rate, strategy=stratify):
     is_validation = torch.zeros(len(train.targets), dtype=torch.bool)
     is_validation[strategy(train.targets, rate)] = True
     return subset(train, ~is_validation), subset(train, is_validation)
+
+def normalize(dataset, mean, std) -> TensorDataset:
+    white = 255.0
+    pixels = dataset.data.float() / white
+    images = ((pixels - mean) / std).unsqueeze(1)
+    return TensorDataset(images, dataset.targets)

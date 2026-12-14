@@ -1,5 +1,5 @@
 from pathlib import Path
-from dataset import load_data, digit_freq,pixel_mean_std
+from dataset import load_data, digit_freq, pixel_mean_std, split_validation_set, ModelDataDTO, DataStatsDTO
 
 def print_digits_frequencies(train_counts, test_counts):
     train_total = sum(train_counts)
@@ -21,7 +21,20 @@ def summarize_data(train, test):
 
 def main():
     train, test = load_data()
-    summarize_data(train, test)
+    train_set, validation_set = split_validation_set(train, 0.1)
+    data = ModelDataDTO(train_set, validation_set, test)
+
+    mean, std = pixel_mean_std(data.train_dataset)
+    stats = DataStatsDTO(
+        digit_freq(data.train_dataset),
+        digit_freq(data.validation_dataset),
+        digit_freq(data.test_dataset),
+        mean,
+        std,
+    )
+
+    print(f"train: {len(data.train_dataset)}  validation: {len(data.validation_dataset)}  test: {len(data.test_dataset)}\n")
+    summarize_data(data.train_dataset, data.test_dataset)
 
 
 if __name__ == "__main__":

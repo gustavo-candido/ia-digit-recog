@@ -1,10 +1,27 @@
+import copy
 import numpy as np
 import torch
+from dataclasses import dataclass
 from pathlib import Path
 from torchvision.datasets import MNIST
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 NUM_CLASSES = 10
+SEED = 673
+
+@dataclass
+class ModelDataDTO:
+    train_dataset: MNIST
+    validation_dataset: MNIST
+    test_dataset: MNIST
+
+@dataclass
+class DataStatsDTO:
+    train_freq: list[int]
+    validation_freq: list[int]
+    test_freq: list[int]
+    mean: float
+    std: float
 
 def load_data(root=DATA_DIR):
     train = MNIST(root, train=True, download=True)
@@ -22,3 +39,23 @@ def pixel_mean_std(dataset) -> tuple[float, float]:
     white = 255.0
     pixels = dataset.data.float() / white
     return pixels.mean().item(), pixels.std().item()
+
+def subset(dataset, mask):
+    part = copy.copy(dataset)
+    part.data = dataset.data[mask]
+    part.targets = dataset.targets[mask]
+    return part
+
+def stratify(targets, rate) -> torch.Tensor:
+    generator = torch.Generator().manual_seed(SEED)
+    validation_indices = []
+    for digit in range(NUM_CLASSES):
+        indices = (targets == digit).nonzero().flatten()
+        shuffled = indices[torch.randperm(len(indices), generator=generator)]
+        validation_indices.append(shuffled[:round(len(indices) * rate)])
+    return torch.cat(validation_indices)
+
+def split_validation_set(train, rate, strategy=stratify):
+    is_validation = torch.zeros(len(train.targets), dtype=torch.bool)
+    is_validation[strategy(train.targets, rate)] = True
+    return subset(train, ~is_validation), subset(train, is_validation)

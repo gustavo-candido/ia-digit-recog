@@ -1,0 +1,30 @@
+train: 54001
+validation: 5999
+test: 10000
+
+== class counts ==
+digit      train          % validation          %       test          %
+    0       5331      9.87%        592      9.87%        980      9.80%
+    1       6068     11.24%        674     11.24%       1135     11.35%
+    2       5362      9.93%        596      9.93%       1032     10.32%
+    3       5518     10.22%        613     10.22%       1010     10.10%
+    4       5258      9.74%        584      9.73%        982      9.82%
+    5       4879      9.04%        542      9.03%        892      8.92%
+    6       5326      9.86%        592      9.87%        958      9.58%
+    7       5639     10.44%        626     10.44%       1028     10.28%
+    8       5266      9.75%        585      9.75%        974      9.74%
+    9       5354      9.91%        595      9.92%       1009     10.09%
+total      54001    100.00%       5999    100.00%      10000    100.00%
+
+== pixel statistics ==
+mean (norm): 0.1307
+std (norm):  0.3082
+
+Check images digits-examples on /home/candido/Desktop/ia-digit-recog/img/digits-examples.png
+
+== after normalization (train) ==
+shape: (54001, 1, 28, 28)
+mean: 0.0000
+std:  1.0000
+min:  -0.4242
+max:  2.8209

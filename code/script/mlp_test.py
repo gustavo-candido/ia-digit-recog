@@ -1,14 +1,39 @@
+# Description:
+# Evaluates the chosen MLP on the test set (section II):
+# accuracy, macro precision/recall/F1, metrics per digit,
+# confusion matrix and the most confused pairs of digits.
+#
+# EXECUTION:
+# From the project root directory ('/'), execute:
+# python code/script/mlp_test.py
+#
+# OUTPUT:
+# output/mlp_test.txt - test metrics.
+# img/confusion_<model>.png - test confusion matrix.
+#
+# PARAMETERS:
+# Edit the constants at the top of the file:
+# HIDDEN_LAYERS - hidden layer sizes of the chosen model.
+# MODEL_NAME    - weights file in models/ (without .pt).
+#
+# NOTE:
+# Requires the weights saved by mlp_experiment.py.
+# Run it only once the architecture is chosen.
+import sys
 from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
 import torch
 from torch.utils.data import DataLoader
-from dataset import (
+from utils.dataset import (
     load_data,
     normalize,
     pixel_mean_std,
     split_validation_set,
 )
-from display import plot_confusion
-from metrics import (
+from utils.display import plot_confusion
+from utils.metrics import (
     ModelMetricsDTO,
     accuracy,
     confusion_matrix,
@@ -18,12 +43,10 @@ from metrics import (
     precision_per_class,
     recall_per_class,
 )
-from mlp import MLP, count_parameters
-from train import predict
-
-ROOT = Path(__file__).resolve().parent.parent
-IMG_DIR = ROOT / "img"
-MODELS_DIR = ROOT / "models"
+from utils.mlp import MLP, count_parameters
+from utils.train import predict
+from utils.output import write_output
+from utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
 
 HIDDEN_LAYERS = [784, 128]
 MODEL_NAME = "mlp_784_128"
@@ -119,4 +142,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with write_output(
+        path=OUTPUT_DIR / "mlp_test.txt",
+        show_on_terminal=False,
+    ):
+        main()

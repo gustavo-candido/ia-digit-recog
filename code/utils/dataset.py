@@ -2,11 +2,10 @@ import copy
 import numpy as np
 import torch
 from dataclasses import dataclass
-from pathlib import Path
 from torch.utils.data import Dataset, TensorDataset
 from torchvision.datasets import MNIST
+from .paths import DATA_DIR
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 NUM_CLASSES = 10
 SEED = 673
 

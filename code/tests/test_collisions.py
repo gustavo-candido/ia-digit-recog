@@ -1,7 +1,25 @@
+# Description:
+# Checks that no image appears twice among the 70 000 MNIST
+# images (train + test), comparing the SHA-256 hash of the
+# raw pixels of every image.
+#
+# EXECUTION:
+# From the project root directory ('/'), execute:
+# python code/tests/test_collisions.py
+#
+# OUTPUT:
+# A message on the terminal saying whether collisions exist.
+#
+# PARAMETERS:
+# None.
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
 import hashlib
 import torch
-from collections import defaultdict
-from dataset import load_data
+from utils.dataset import load_data
 
 def image_hash(img):
     return hashlib.sha256(img.numpy().tobytes()).hexdigest()

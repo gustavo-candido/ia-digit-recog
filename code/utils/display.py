@@ -5,7 +5,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 from pathlib import Path
 from PIL import Image
-from dataset import get_sample
+from .dataset import get_sample
 
 IMG_WIDTH = 28
 

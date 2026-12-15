@@ -1,27 +1,63 @@
+# Description:
+# Trains every MLP architecture in CANDIDATES with the same
+# hyperparameters and compares them on the validation set
+# (section II). Used to choose the final MLP architecture.
+#
+# EXECUTION:
+# From the project root directory ('/'), execute:
+# python code/script/mlp_experiment.py
+#
+# OUTPUT:
+# output/mlp_experiment.txt - loss per epoch and summary
+#   table, also shown on the terminal while training.
+# img/loss_<model>.png - train/validation loss curves.
+# models/<model>.pt    - trained weights of each model.
+#
+# PARAMETERS:
+# Edit the constants at the top of the file:
+# SEED          - seed for initial weights and batch order.
+# EPOCHS        - number of training epochs.
+# BATCH_SIZE    - images per SGD step.
+# LEARNING_RATE - SGD step size.
+# CANDIDATES    - hidden layer sizes of each architecture.
+#
+# NOTE:
+# The test set is not used here.
+import sys
 from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
-from dataset import (
+from utils.dataset import (
     load_data,
     normalize,
     pixel_mean_std,
     split_validation_set,
 )
-from display import plot_losses
-from metrics import accuracy, confusion_matrix
-from mlp import MLP, count_parameters
-from train import predict, train_model
-
-ROOT = Path(__file__).resolve().parent.parent
-IMG_DIR = ROOT / "img"
-MODELS_DIR = ROOT / "models"
+from utils.display import plot_losses
+from utils.metrics import accuracy, confusion_matrix
+from utils.mlp import MLP, count_parameters
+from utils.train import predict, train_model
+from utils.output import write_output
+from utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
 
 SEED = 667
 EPOCHS = 20
 BATCH_SIZE = 64
 LEARNING_RATE = 0.1
-CANDIDATES = [[], [128], [256], [784], [256, 128], [512, 256], [784, 128], [784, 256]]
+CANDIDATES = [
+    [],
+    [128],
+    [256],
+    [784],
+    [256, 128],
+    [512, 256],
+    [784, 128],
+    [784, 256],
+]
 
 def architecture_name(hidden_layers: list[int]) -> str:
     if not hidden_layers:
@@ -155,4 +191,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with write_output(
+        path=OUTPUT_DIR / "mlp_experiment.txt",
+        show_on_terminal=True,
+    ):
+        main()

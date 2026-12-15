@@ -20,20 +20,3 @@ class MLP(nn.Module):
 
 def count_parameters(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
-
-def main():
-    fake_batch = torch.randn(4, 1, 28, 28)
-
-    for hidden_layers in [[], [256], [256, 128]]:
-        model = MLP(hidden_layers)
-        logits = model(fake_batch)
-        probabilities = torch.softmax(logits, dim=1)
-
-        print(f"hidden={hidden_layers}  parameters={count_parameters(model)}")
-        print(model.network)
-        print(f"logits shape: {tuple(logits.shape)}")
-        print(f"probabilities sum per image: {[round(s, 4) for s in probabilities.sum(dim=1).tolist()]}\n")
-
-
-if __name__ == "__main__":
-    main()

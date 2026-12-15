@@ -114,12 +114,8 @@ def main():
     
     save_png(images=images, path=image_path)
 
+    print("== images examples ==")
     print("Check images digits-examples on " + str(IMG_DIR / "digits-examples.png"))
-    # print_imgs(
-    #     dataset=data.train_dataset,
-    #     indices=indices,
-    #     path=IMG_DIR / "digits-examples.png",
-    # )
 
     normalized = ModelDataDTO(
         train_dataset=normalize(

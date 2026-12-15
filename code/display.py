@@ -1,3 +1,7 @@
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 from pathlib import Path
 from PIL import Image
@@ -41,3 +45,25 @@ def print_imgs(dataset, indices, path):
     print("  ".join(f"{label:^{IMG_WIDTH}}" for _, label in samples))
 
     save_png([img for img, _ in samples], path)
+
+def plot_losses(
+    train_losses: list[float],
+    validation_losses: list[float],
+    title: str,
+    path: Path,
+):
+    epochs = range(1, len(train_losses) + 1)
+    fig, ax = plt.subplots(figsize=(5, 3.5))
+    ax.plot(epochs, train_losses, label="treino")
+    ax.plot(epochs, validation_losses, label="validação")
+    ax.set_xlabel("época")
+    ax.set_ylabel("perda (entropia cruzada)")
+    ax.set_title(title)
+    ax.legend()
+    ax.grid(alpha=0.3)
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)

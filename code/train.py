@@ -203,7 +203,7 @@ def main():
         confusion=cm,
     )
 
-    print("\n== test md ==")
+    print("\n== test metrics ==")
     print(f"accuracy:  {results.accuracy:.4f}")
     print(f"precision: {results.precision:.4f}")
     print(f"recall:    {results.recall:.4f}")

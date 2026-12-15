@@ -38,6 +38,21 @@ def f1_per_class(confusion: torch.Tensor) -> torch.Tensor:
 def macro(per_class: torch.Tensor) -> float:
     return per_class.mean().item()
 
+def most_confused_pairs(
+    confusion: torch.Tensor,
+    top: int = 10,
+) -> list[tuple[int, int, int]]:
+    pairs = []
+    num_classes = confusion.shape[0]
+    for real in range(num_classes):
+        for predicted in range(num_classes):
+            if real == predicted:
+                continue
+            count = confusion[real, predicted].item()
+            pairs.append((count, real, predicted))
+    pairs.sort(reverse=True)
+    return pairs[:top]
+
 def labels_from_confusion(confusion: list[list[int]]) -> tuple[torch.Tensor, torch.Tensor]:
     y_true, y_pred = [], []
     for real, row in enumerate(confusion):

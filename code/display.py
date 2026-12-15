@@ -67,3 +67,39 @@ def plot_losses(
     fig.tight_layout()
     fig.savefig(path, dpi=200)
     plt.close(fig)
+
+def plot_confusion(
+    confusion: np.ndarray,
+    title: str,
+    path: Path,
+):
+    num_classes = confusion.shape[0]
+    fig, ax = plt.subplots(figsize=(5, 4.5))
+    ax.imshow(confusion, cmap="Blues")
+
+    threshold = confusion.max() / 2
+    for real in range(num_classes):
+        for predicted in range(num_classes):
+            value = confusion[real, predicted]
+            is_dark = value > threshold
+            color = "white" if is_dark else "black"
+            ax.text(
+                predicted,
+                real,
+                str(value),
+                ha="center",
+                va="center",
+                fontsize=7,
+                color=color,
+            )
+
+    ax.set_xticks(range(num_classes))
+    ax.set_yticks(range(num_classes))
+    ax.set_xlabel("dígito previsto")
+    ax.set_ylabel("dígito real")
+    ax.set_title(title)
+
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)

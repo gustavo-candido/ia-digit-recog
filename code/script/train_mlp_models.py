@@ -13,8 +13,8 @@
 # img/loss_<model>.png - train/validation loss curves.
 # models/<model>.pt    - trained weights of each model.
 #
-# PARAMETERS:
-# Edit the constants at the top of the file:
+# CONFIG:
+# The training parameters are hardcoded on the variables below:
 # SEED          - seed for initial weights and batch order.
 # EPOCHS        - number of training epochs.
 # BATCH_SIZE    - images per SGD step.

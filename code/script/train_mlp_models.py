@@ -39,7 +39,11 @@ from utils.dataset import (
 )
 from utils.display import plot_losses
 from utils.metrics import accuracy, confusion_matrix
-from utils.mlp import MLP, count_parameters
+from utils.mlp import (
+    MLP,
+    architecture_name,
+    count_parameters,
+)
 from utils.train import predict, train_model
 from utils.output import write_output
 from utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
@@ -58,11 +62,6 @@ CANDIDATES = [
     [784, 128],
     [784, 256],
 ]
-
-def architecture_name(hidden_layers: list[int]) -> str:
-    if not hidden_layers:
-        return "mlp_0"
-    return "mlp_" + "_".join(map(str, hidden_layers))
 
 def run_candidate(
     hidden_layers: list[int],

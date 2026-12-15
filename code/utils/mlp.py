@@ -20,3 +20,8 @@ class MLP(nn.Module):
 
 def count_parameters(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
+
+def architecture_name(hidden_layers: list[int]) -> str:
+    if not hidden_layers:
+        return "mlp_0"
+    return "mlp_" + "_".join(map(str, hidden_layers))

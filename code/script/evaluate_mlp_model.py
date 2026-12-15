@@ -11,10 +11,11 @@
 # output/evaluate_mlp_model.txt - test metrics.
 # img/confusion_<model>.png - test confusion matrix.
 #
-# PARAMETERS:
-# Edit the constants at the top of the file:
+# CONFIG:
+# Choose model is hardcoded on the variables below:
 # HIDDEN_LAYERS - hidden layer sizes of the chosen model.
-# MODEL_NAME    - weights file in models/ (without .pt).
+#                 The weights are read from models/ using
+#                 the same name train_mlp_models.py saved.
 #
 # NOTE:
 # Requires the weights saved by train_mlp_models.py.
@@ -43,13 +44,17 @@ from utils.metrics import (
     precision_per_class,
     recall_per_class,
 )
-from utils.mlp import MLP, count_parameters
+from utils.mlp import (
+    MLP,
+    architecture_name,
+    count_parameters,
+)
 from utils.train import predict
 from utils.output import write_output
 from utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
 
 HIDDEN_LAYERS = [784, 128]
-MODEL_NAME = "mlp_784_128"
+MODEL_NAME = architecture_name(HIDDEN_LAYERS)
 
 def load_model(
     hidden_layers: list[int],

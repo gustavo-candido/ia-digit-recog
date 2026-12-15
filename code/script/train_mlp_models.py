@@ -5,10 +5,10 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/script/mlp_experiment.py
+# python code/script/train_mlp_models.py
 #
 # OUTPUT:
-# output/mlp_experiment.txt - loss per epoch and summary
+# output/train_mlp_models.txt - loss per epoch and summary
 #   table, also shown on the terminal while training.
 # img/loss_<model>.png - train/validation loss curves.
 # models/<model>.pt    - trained weights of each model.
@@ -192,7 +192,7 @@ def main():
 
 if __name__ == "__main__":
     with write_output(
-        path=OUTPUT_DIR / "mlp_experiment.txt",
+        path=OUTPUT_DIR / "train_mlp_models.txt",
         show_on_terminal=True,
     ):
         main()

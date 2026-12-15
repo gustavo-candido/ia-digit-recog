@@ -15,7 +15,7 @@
 #
 # NOTE:
 # This is only a check that training works. The real
-# experiment is mlp_experiment.py.
+# experiment is train_mlp_models.py.
 import sys
 from pathlib import Path
 

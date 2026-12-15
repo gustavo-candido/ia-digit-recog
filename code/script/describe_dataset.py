@@ -6,11 +6,11 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/script/data_summary.py
+# python code/script/describe_dataset.py
 #
 # OUTPUT:
-# output/data_summary.txt - tables and example digits.
-# img/digits-examples.png - one example of the digits 0 to 4.
+# output/describe_dataset.txt - tables and statistics.
+# img/digits-examples.png - examples of the digits 0 to 4.
 #
 # PARAMETERS:
 # None.
@@ -150,7 +150,7 @@ def main():
 
 if __name__ == "__main__":
     with write_output(
-        path=OUTPUT_DIR / "data_summary.txt",
+        path=OUTPUT_DIR / "describe_dataset.txt",
         show_on_terminal=False,
     ):
         main()

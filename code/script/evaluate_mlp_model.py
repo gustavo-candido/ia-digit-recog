@@ -5,10 +5,10 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/script/mlp_test.py
+# python code/script/evaluate_mlp_model.py
 #
 # OUTPUT:
-# output/mlp_test.txt - test metrics.
+# output/evaluate_mlp_model.txt - test metrics.
 # img/confusion_<model>.png - test confusion matrix.
 #
 # PARAMETERS:
@@ -17,7 +17,7 @@
 # MODEL_NAME    - weights file in models/ (without .pt).
 #
 # NOTE:
-# Requires the weights saved by mlp_experiment.py.
+# Requires the weights saved by train_mlp_models.py.
 # Run it only once the architecture is chosen.
 import sys
 from pathlib import Path
@@ -143,7 +143,7 @@ def main():
 
 if __name__ == "__main__":
     with write_output(
-        path=OUTPUT_DIR / "mlp_test.txt",
+        path=OUTPUT_DIR / "evaluate_mlp_model.txt",
         show_on_terminal=False,
     ):
         main()

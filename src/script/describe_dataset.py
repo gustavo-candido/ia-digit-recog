@@ -12,9 +12,6 @@
 # output/describe_dataset.txt - tables and statistics.
 # img/digits-examples.png - examples of the digits 0 to 4.
 #
-# PARAMETERS:
-# None.
-#
 # NOTE:
 # MNIST is downloaded into data/ on the first run.
 from src.utils.display import print_imgs, save_png
@@ -29,6 +26,7 @@ from src.utils.dataset import (
     ModelDataDTO,
     DataStatsDTO,
 )
+from src.utils.constants import VALIDATION_RATE
 from src.utils.output import write_output
 from src.utils.paths import IMG_DIR, OUTPUT_DIR
 
@@ -76,7 +74,7 @@ def main():
     train, test = load_data()
     train_set, validation_set = split_validation_set(
         train=train,
-        rate=0.1,
+        rate=VALIDATION_RATE,
     )
     data = ModelDataDTO(
         train_dataset=train_set,

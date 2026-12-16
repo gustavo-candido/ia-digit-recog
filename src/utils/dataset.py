@@ -4,10 +4,8 @@ import torch
 from dataclasses import dataclass
 from torch.utils.data import Dataset, TensorDataset
 from torchvision.datasets import MNIST
+from .constants import MAX_PIXEL_VALUE, NUM_CLASSES, SPLIT_SEED
 from .paths import DATA_DIR
-
-NUM_CLASSES = 10
-SEED = 673
 
 @dataclass
 class ModelDataDTO:
@@ -39,8 +37,7 @@ def first_index_of(dataset, digits) -> list[int]:
     return [(dataset.targets == digit).nonzero()[0].item() for digit in digits]
 
 def pixel_mean_std(dataset) -> tuple[float, float]:
-    white = 255.0
-    pixels = dataset.data.float() / white
+    pixels = dataset.data.float() / MAX_PIXEL_VALUE
     return pixels.mean().item(), pixels.std().item()
 
 def subset(dataset, mask):
@@ -50,7 +47,7 @@ def subset(dataset, mask):
     return part
 
 def stratify(targets, rate) -> torch.Tensor:
-    generator = torch.Generator().manual_seed(SEED)
+    generator = torch.Generator().manual_seed(SPLIT_SEED)
     validation_indices = []
     for digit in range(NUM_CLASSES):
         indices = (targets == digit).nonzero().flatten()
@@ -64,7 +61,6 @@ def split_validation_set(train, rate, strategy=stratify):
     return subset(train, ~is_validation), subset(train, is_validation)
 
 def normalize(dataset, mean, std) -> TensorDataset:
-    white = 255.0
-    pixels = dataset.data.float() / white
+    pixels = dataset.data.float() / MAX_PIXEL_VALUE
     images = ((pixels - mean) / std).unsqueeze(1)
     return TensorDataset(images, dataset.targets)

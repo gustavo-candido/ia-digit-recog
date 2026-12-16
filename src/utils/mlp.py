@@ -1,8 +1,8 @@
 import torch
 from torch import nn
+from .constants import IMAGE_SIZE, NUM_CLASSES
 
-INPUT_SIZE = 28 * 28
-NUM_CLASSES = 10
+INPUT_SIZE = IMAGE_SIZE * IMAGE_SIZE
 
 class MLP(nn.Module):
     def __init__(self, hidden_layers: list[int]):

@@ -1,7 +1,6 @@
 import torch
 from dataclasses import dataclass
-
-NUM_CLASSES = 10
+from .constants import NUM_CLASSES
 
 @dataclass
 class ModelMetricsDTO:

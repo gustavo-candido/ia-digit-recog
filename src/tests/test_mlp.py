@@ -11,13 +11,20 @@
 # OUTPUT:
 # Architecture details on the terminal.
 #
-# PARAMETERS:
-# None.
 import torch
+from src.utils.constants import (
+    GRAYSCALE_CHANNELS,
+    IMAGE_SIZE,
+)
 from src.utils.mlp import MLP, count_parameters
 
 def main():
-    fake_batch = torch.randn(4, 1, 28, 28)
+    fake_batch = torch.randn(
+        4,
+        GRAYSCALE_CHANNELS,
+        IMAGE_SIZE,
+        IMAGE_SIZE,
+    )
 
     for hidden_layers in [[], [256], [256, 128]]:
         model = MLP(hidden_layers)

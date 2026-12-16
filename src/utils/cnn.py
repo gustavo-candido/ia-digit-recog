@@ -1,10 +1,11 @@
 import torch
 from torch import nn
+from .constants import (
+    GRAYSCALE_CHANNELS,
+    IMAGE_SIZE,
+    NUM_CLASSES,
+)
 
-# Data constants:
-IMAGE_SIZE = 28
-GRAYSCALE_CHANNELS = 1
-NUM_CLASSES = 10
 # Hyperparameters:
 POOL_SIZE = 2
 KERNEL_SIZE = 5

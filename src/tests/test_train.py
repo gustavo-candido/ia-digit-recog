@@ -10,9 +10,6 @@
 # OUTPUT:
 # Loss per epoch and test metrics on the terminal.
 #
-# PARAMETERS:
-# None.
-#
 # NOTE:
 # This is only a check that training works. The real
 # experiment is train_mlp_models.py.
@@ -24,6 +21,12 @@ from src.utils.dataset import (
     normalize,
     pixel_mean_std,
     split_validation_set,
+)
+from src.utils.constants import (
+    DEFAULT_BATCH_SIZE,
+    DEFAULT_LEARNING_RATE,
+    EVALUATION_BATCH_SIZE,
+    VALIDATION_RATE,
 )
 from src.utils.metrics import (
     ModelMetricsDTO,
@@ -49,7 +52,7 @@ def main():
     train, test = load_data()
     train_set, validation_set = split_validation_set(
         train=train,
-        rate=0.1,
+        rate=VALIDATION_RATE,
     )
     mean, std = pixel_mean_std(train_set)
 
@@ -65,19 +68,25 @@ def main():
 
     train_loader = DataLoader(
         train_data,
-        batch_size=64,
+        batch_size=DEFAULT_BATCH_SIZE,
         shuffle=True,
     )
     validation_loader = DataLoader(
         validation_data,
-        batch_size=256,
+        batch_size=EVALUATION_BATCH_SIZE,
     )
     test_data = normalize(dataset=test, mean=mean, std=std)
-    test_loader = DataLoader(test_data, batch_size=256)
+    test_loader = DataLoader(
+        test_data,
+        batch_size=EVALUATION_BATCH_SIZE,
+    )
 
     model = MLP([128]).to(device)
     loss_fn = nn.CrossEntropyLoss()
-    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+    optimizer = torch.optim.SGD(
+        model.parameters(),
+        lr=DEFAULT_LEARNING_RATE,
+    )
 
     validation_loss = evaluate_loss(
         model=model,

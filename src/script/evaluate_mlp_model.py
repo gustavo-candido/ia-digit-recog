@@ -46,6 +46,10 @@ from src.utils.mlp import (
     count_parameters,
 )
 from src.utils.train import predict
+from src.utils.constants import (
+    EVALUATION_BATCH_SIZE,
+    VALIDATION_RATE,
+)
 from src.utils.output import write_output
 from src.utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
 
@@ -83,11 +87,14 @@ def main():
     train, test = load_data()
     train_set, _ = split_validation_set(
         train=train,
-        rate=0.1,
+        rate=VALIDATION_RATE,
     )
     mean, std = pixel_mean_std(train_set)
     test_data = normalize(dataset=test, mean=mean, std=std)
-    test_loader = DataLoader(test_data, batch_size=256)
+    test_loader = DataLoader(
+        test_data,
+        batch_size=EVALUATION_BATCH_SIZE,
+    )
 
     model = load_model(
         hidden_layers=HIDDEN_LAYERS,

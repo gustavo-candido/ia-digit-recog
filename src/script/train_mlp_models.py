@@ -40,13 +40,21 @@ from src.utils.mlp import (
     count_parameters,
 )
 from src.utils.train import predict, train_model
+from src.utils.constants import (
+    DEFAULT_BATCH_SIZE,
+    DEFAULT_EPOCHS,
+    DEFAULT_LEARNING_RATE,
+    DEFAULT_SEED,
+    EVALUATION_BATCH_SIZE,
+    VALIDATION_RATE,
+)
 from src.utils.output import write_output
 from src.utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
 
-SEED = 667
-EPOCHS = 20
-BATCH_SIZE = 64
-LEARNING_RATE = 0.1
+SEED = DEFAULT_SEED
+EPOCHS = DEFAULT_EPOCHS
+BATCH_SIZE = DEFAULT_BATCH_SIZE
+LEARNING_RATE = DEFAULT_LEARNING_RATE
 CANDIDATES = [
     [],
     [128],
@@ -146,7 +154,7 @@ def main():
     train, test = load_data()
     train_set, validation_set = split_validation_set(
         train=train,
-        rate=0.1,
+        rate=VALIDATION_RATE,
     )
     mean, std = pixel_mean_std(train_set)
 
@@ -168,7 +176,7 @@ def main():
     )
     validation_loader = DataLoader(
         validation_data,
-        batch_size=256,
+        batch_size=EVALUATION_BATCH_SIZE,
     )
 
     results = []

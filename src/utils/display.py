@@ -5,9 +5,8 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 from pathlib import Path
 from PIL import Image
+from .constants import IMAGE_SIZE, MAX_PIXEL_VALUE
 from .dataset import get_sample
-
-IMG_WIDTH = 28
 
 def pixel_color(value, layer):
     return f"\x1b[{layer};2;{value};{value};{value}m"
@@ -25,8 +24,11 @@ def render_image(img):
     return "\n".join(lines)
 
 def save_png(images, path, scale=4, gap=2):
-    white = 255
-    separator = np.full((IMG_WIDTH, gap), white, dtype=np.uint8)
+    separator = np.full(
+        shape=(IMAGE_SIZE, gap),
+        fill_value=MAX_PIXEL_VALUE,
+        dtype=np.uint8,
+    )
     columns = []
     for img in images:
         columns += [img, separator]
@@ -42,7 +44,7 @@ def print_imgs(dataset, indices, path):
     rendered = [render_image(img).split("\n") for img, _ in samples]
     for row in zip(*rendered):
         print("  ".join(row))
-    print("  ".join(f"{label:^{IMG_WIDTH}}" for _, label in samples))
+    print("  ".join(f"{label:^{IMAGE_SIZE}}" for _, label in samples))
 
     save_png([img for img, _ in samples], path)
 

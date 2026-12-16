@@ -7,13 +7,11 @@
 # EXECUTION:
 # From the project root directory ('/'), execute:
 # python -m src.tests.test_cnn
-#
-# OUTPUT:
-# Architecture details on the terminal.
-#
-# PARAMETERS:
-# None.
 import torch
+from src.utils.constants import (
+    GRAYSCALE_CHANNELS,
+    IMAGE_SIZE,
+)
 from src.utils.cnn import CNN
 from src.utils.mlp import count_parameters
 
@@ -35,7 +33,12 @@ def print_parameters(model: CNN):
     print(f"{'total':<14} {count_parameters(model):>7}")
 
 def main():
-    fake_batch = torch.randn(4, 1, 28, 28)
+    fake_batch = torch.randn(
+        4,
+        GRAYSCALE_CHANNELS,
+        IMAGE_SIZE,
+        IMAGE_SIZE,
+    )
     model = CNN()
 
     print("== shape after each layer ==")

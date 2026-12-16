@@ -1,4 +1,4 @@
-model: mlp_784_128 (hidden=[784, 128])
+model: mlp_784_128
 parameters: 717210
 
 == test (macro) ==

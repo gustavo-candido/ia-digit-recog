@@ -11,8 +11,17 @@ from .dataset import (
     pixel_mean_std,
     split_validation_set,
 )
-from .display import plot_losses
-from .metrics import accuracy, confusion_matrix
+from .display import plot_confusion, plot_losses
+from .metrics import (
+    ModelMetricsDTO,
+    accuracy,
+    confusion_matrix,
+    f1_per_class,
+    macro,
+    most_confused_pairs,
+    precision_per_class,
+    recall_per_class,
+)
 from .model_info import count_parameters
 from .paths import IMG_DIR, MODELS_DIR
 from .train import predict, train_model
@@ -152,3 +161,82 @@ def print_summary(results: list[dict]):
             f"{r['min_epoch']:>5}"
             f"{r['accuracy']:>8.4f}{r['seconds']:>6.1f}s"
         )
+
+def load_weights(
+    model: nn.Module,
+    name: str,
+    device: str,
+) -> nn.Module:
+    path = MODELS_DIR / f"{name}.pt"
+    weights = torch.load(path, map_location=device)
+    model.load_state_dict(weights)
+    return model.to(device)
+
+def print_per_class(
+    precision: torch.Tensor,
+    recall: torch.Tensor,
+    f1: torch.Tensor,
+):
+    print(f"{'digit':>5}{'prec':>8}{'rec':>8}{'f1':>8}")
+    for digit in range(len(precision)):
+        print(
+            f"{digit:>5}"
+            f"{precision[digit].item():>8.4f}"
+            f"{recall[digit].item():>8.4f}"
+            f"{f1[digit].item():>8.4f}"
+        )
+
+def evaluate_and_report(
+    model: nn.Module,
+    name: str,
+    title: str,
+    test_loader: DataLoader,
+    device: str,
+) -> ModelMetricsDTO:
+    print(f"model: {name}")
+    print(f"parameters: {count_parameters(model)}")
+
+    y_true, y_pred = predict(
+        model=model,
+        loader=test_loader,
+        device=device,
+    )
+    cm = confusion_matrix(y_true, y_pred)
+    precision = precision_per_class(cm)
+    recall = recall_per_class(cm)
+    f1 = f1_per_class(cm)
+
+    results = ModelMetricsDTO(
+        accuracy=accuracy(cm),
+        precision=macro(precision),
+        recall=macro(recall),
+        f1=macro(f1),
+        confusion=cm,
+    )
+
+    print("\n== test (macro) ==")
+    print(f"accuracy:  {results.accuracy:.4f}")
+    print(f"precision: {results.precision:.4f}")
+    print(f"recall:    {results.recall:.4f}")
+    print(f"f1:        {results.f1:.4f}")
+
+    print("\n== test (per digit) ==")
+    print_per_class(
+        precision=precision,
+        recall=recall,
+        f1=f1,
+    )
+
+    print("\n== confusion matrix ==")
+    print(results.confusion)
+
+    print("\n== most confused (real -> predicted) ==")
+    for count, real, predicted in most_confused_pairs(cm):
+        print(f"{real} -> {predicted}: {count}")
+
+    plot_confusion(
+        confusion=cm.numpy(),
+        title=title,
+        path=IMG_DIR / f"confusion_{name}.png",
+    )
+    return results

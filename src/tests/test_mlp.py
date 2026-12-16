@@ -16,7 +16,8 @@ from src.utils.constants import (
     GRAYSCALE_CHANNELS,
     IMAGE_SIZE,
 )
-from src.utils.mlp import MLP, count_parameters
+from src.utils.mlp import MLP
+from src.utils.model_info import count_parameters
 
 def main():
     fake_batch = torch.randn(

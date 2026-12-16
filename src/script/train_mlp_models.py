@@ -34,11 +34,8 @@ from src.utils.dataset import (
 )
 from src.utils.display import plot_losses
 from src.utils.metrics import accuracy, confusion_matrix
-from src.utils.mlp import (
-    MLP,
-    architecture_name,
-    count_parameters,
-)
+from src.utils.mlp import MLP, architecture_name
+from src.utils.model_info import count_parameters
 from src.utils.train import predict, train_model
 from src.utils.constants import (
     DEFAULT_BATCH_SIZE,

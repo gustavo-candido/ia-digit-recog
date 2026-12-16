@@ -13,7 +13,7 @@ from src.utils.constants import (
     IMAGE_SIZE,
 )
 from src.utils.cnn import CNN
-from src.utils.mlp import count_parameters
+from src.utils.model_info import count_parameters
 
 def print_shapes(model: CNN, batch: torch.Tensor):
     print(f"{'input':<12} {tuple(batch.shape)}")

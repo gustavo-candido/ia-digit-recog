@@ -40,11 +40,8 @@ from src.utils.metrics import (
     precision_per_class,
     recall_per_class,
 )
-from src.utils.mlp import (
-    MLP,
-    architecture_name,
-    count_parameters,
-)
+from src.utils.mlp import MLP, architecture_name
+from src.utils.model_info import count_parameters
 from src.utils.train import predict
 from src.utils.constants import (
     EVALUATION_BATCH_SIZE,

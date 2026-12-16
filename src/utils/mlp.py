@@ -18,9 +18,6 @@ class MLP(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.network(x)
 
-def count_parameters(model: nn.Module) -> int:
-    return sum(p.numel() for p in model.parameters())
-
 def architecture_name(hidden_layers: list[int]) -> str:
     if not hidden_layers:
         return "mlp_0"

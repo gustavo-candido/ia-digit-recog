@@ -8,10 +8,11 @@
 # python -m src.script.evaluate_mlp_model
 #
 # CONFIG:
-# You can provide another architecture by changing the variable
-# indicated after generating the weights with train_mlp_models.py.
-# The train_mlp_models.txt can give of some data about the other
-# models available after run the script above.
+# To evaluate another architecture, change the variable
+# below after generating its weights with
+# train_mlp_models.py. The output of that script,
+# train_mlp_models.txt, lists the available models and
+# their validation results.
 # HIDDEN_LAYERS - hidden layer sizes of the chosen model.
 #                 The weights are read from models/ using
 #                 the same name train_mlp_models.py saved.

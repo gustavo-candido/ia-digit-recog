@@ -26,7 +26,7 @@ def load_data(root=DATA_DIR):
     test = MNIST(root, train=False, download=True)
     return train, test
 
-def get_sample(dataset, index) -> tuple[np.ndarray, str]:
+def get_sample(dataset, index) -> tuple[np.ndarray, int]:
     img, label = dataset[index]
     return np.array(img), label
 

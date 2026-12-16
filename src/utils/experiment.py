@@ -193,9 +193,6 @@ def evaluate_and_report(
     test_loader: DataLoader,
     device: str,
 ) -> ModelMetricsDTO:
-    print(f"model: {name}")
-    print(f"parameters: {count_parameters(model)}")
-
     y_true, y_pred = predict(
         model=model,
         loader=test_loader,
@@ -213,6 +210,9 @@ def evaluate_and_report(
         f1=macro(f1),
         confusion=cm,
     )
+
+    print(f"model: {name}")
+    print(f"parameters: {count_parameters(model)}")
 
     print("\n== test (macro) ==")
     print(f"accuracy:  {results.accuracy:.4f}")

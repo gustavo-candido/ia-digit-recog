@@ -36,20 +36,20 @@ from src.utils.paths import OUTPUT_DIR
 from src.utils.constants import TOP_MODEL_HIDDEN_LAYERS
 
 HIDDEN_LAYERS = TOP_MODEL_HIDDEN_LAYERS
-MODEL_NAME = architecture_name(HIDDEN_LAYERS)
 
 def main():
+    model_name = architecture_name(HIDDEN_LAYERS)
     device = get_device()
     test_loader = prepare_test_loader()
 
     model = load_weights(
         model=MLP(HIDDEN_LAYERS),
-        name=MODEL_NAME,
+        name=model_name,
         device=device,
     )
     evaluate_and_report(
         model=model,
-        name=MODEL_NAME,
+        name=model_name,
         title=f"MLP {HIDDEN_LAYERS} (candidato)",
         test_loader=test_loader,
         device=device,

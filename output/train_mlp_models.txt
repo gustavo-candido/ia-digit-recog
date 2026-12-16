@@ -1,7 +1,7 @@
 device: cuda
 epochs=20 batch=64 lr=0.1
 
-== mlp_0 (hidden=[]) ==
+== mlp_0 ==
 epoch   1  train=0.3748  validation=0.3106
 epoch   2  train=0.3153  validation=0.3167
 epoch   3  train=0.3060  validation=0.3195
@@ -23,7 +23,7 @@ epoch  18  train=0.2719  validation=0.3284
 epoch  19  train=0.2716  validation=0.3107
 epoch  20  train=0.2709  validation=0.3182
 
-== mlp_128 (hidden=[128]) ==
+== mlp_128 ==
 epoch   1  train=0.2726  validation=0.1700
 epoch   2  train=0.1193  validation=0.1125
 epoch   3  train=0.0831  validation=0.0953
@@ -45,7 +45,7 @@ epoch  18  train=0.0038  validation=0.0765
 epoch  19  train=0.0033  validation=0.0766
 epoch  20  train=0.0030  validation=0.0785
 
-== mlp_256 (hidden=[256]) ==
+== mlp_256 ==
 epoch   1  train=0.2625  validation=0.1549
 epoch   2  train=0.1101  validation=0.1045
 epoch   3  train=0.0750  validation=0.0930
@@ -67,7 +67,7 @@ epoch  18  train=0.0029  validation=0.0674
 epoch  19  train=0.0026  validation=0.0677
 epoch  20  train=0.0024  validation=0.0678
 
-== mlp_784 (hidden=[784]) ==
+== mlp_784 ==
 epoch   1  train=0.2494  validation=0.1331
 epoch   2  train=0.1015  validation=0.1067
 epoch   3  train=0.0674  validation=0.0794
@@ -89,7 +89,7 @@ epoch  18  train=0.0024  validation=0.0618
 epoch  19  train=0.0021  validation=0.0629
 epoch  20  train=0.0020  validation=0.0620
 
-== mlp_256_128 (hidden=[256, 128]) ==
+== mlp_256_128 ==
 epoch   1  train=0.3002  validation=0.1507
 epoch   2  train=0.1101  validation=0.0942
 epoch   3  train=0.0714  validation=0.0842
@@ -111,7 +111,7 @@ epoch  18  train=0.0006  validation=0.0790
 epoch  19  train=0.0006  validation=0.0801
 epoch  20  train=0.0005  validation=0.0800
 
-== mlp_512_256 (hidden=[512, 256]) ==
+== mlp_512_256 ==
 epoch   1  train=0.2841  validation=0.1276
 epoch   2  train=0.1006  validation=0.0834
 epoch   3  train=0.0654  validation=0.0764
@@ -133,7 +133,7 @@ epoch  18  train=0.0005  validation=0.0737
 epoch  19  train=0.0005  validation=0.0736
 epoch  20  train=0.0005  validation=0.0742
 
-== mlp_784_128 (hidden=[784, 128]) ==
+== mlp_784_128 ==
 epoch   1  train=0.2796  validation=0.1375
 epoch   2  train=0.0986  validation=0.0958
 epoch   3  train=0.0613  validation=0.0723
@@ -155,7 +155,7 @@ epoch  18  train=0.0005  validation=0.0662
 epoch  19  train=0.0005  validation=0.0666
 epoch  20  train=0.0004  validation=0.0662
 
-== mlp_784_256 (hidden=[784, 256]) ==
+== mlp_784_256 ==
 epoch   1  train=0.2791  validation=0.1268
 epoch   2  train=0.0980  validation=0.1028
 epoch   3  train=0.0621  validation=0.0867
@@ -179,11 +179,11 @@ epoch  20  train=0.0004  validation=0.0712
 
 == summary (validation) ==
 model            params  final val. loss     min  @ep     acc   time
-mlp_0              7850           0.3182  0.3037    9  0.9110   7.4s
-mlp_128          101770           0.0785  0.0732   13  0.9793   8.3s
-mlp_256          203530           0.0678  0.0652   13  0.9830   8.5s
-mlp_784          623290           0.0620  0.0600   11  0.9818   8.4s
-mlp_256_128      235146           0.0800  0.0680    6  0.9810  10.1s
-mlp_512_256      535818           0.0742  0.0664    9  0.9818  10.0s
-mlp_784_128      717210           0.0662  0.0603    9  0.9838  10.2s
-mlp_784_256      818970           0.0712  0.0662   11  0.9812   9.8s
+mlp_0              7850           0.3182  0.3037    9  0.9110   7.5s
+mlp_128          101770           0.0785  0.0732   13  0.9793   8.6s
+mlp_256          203530           0.0678  0.0652   13  0.9830   8.7s
+mlp_784          623290           0.0620  0.0600   11  0.9818   8.9s
+mlp_256_128      235146           0.0800  0.0680    6  0.9810   9.6s
+mlp_512_256      535818           0.0742  0.0664    9  0.9818   9.7s
+mlp_784_128      717210           0.0662  0.0603    9  0.9838   9.7s
+mlp_784_256      818970           0.0712  0.0662   11  0.9812   9.6s

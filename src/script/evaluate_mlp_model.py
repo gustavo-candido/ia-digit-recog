@@ -22,13 +22,6 @@
 # Run it only once the architecture is chosen.
 from pathlib import Path
 import torch
-from torch.utils.data import DataLoader
-from src.utils.dataset import (
-    load_data,
-    normalize,
-    pixel_mean_std,
-    split_validation_set,
-)
 from src.utils.display import plot_confusion
 from src.utils.metrics import (
     ModelMetricsDTO,
@@ -43,9 +36,9 @@ from src.utils.metrics import (
 from src.utils.mlp import MLP, architecture_name
 from src.utils.model_info import count_parameters
 from src.utils.train import predict
-from src.utils.constants import (
-    EVALUATION_BATCH_SIZE,
-    VALIDATION_RATE,
+from src.utils.experiment import (
+    get_device,
+    prepare_test_loader,
 )
 from src.utils.output import write_output
 from src.utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
@@ -78,20 +71,8 @@ def print_per_class(
         )
 
 def main():
-    use_cuda = torch.cuda.is_available()
-    device = "cuda" if use_cuda else "cpu"
-
-    train, test = load_data()
-    train_set, _ = split_validation_set(
-        train=train,
-        rate=VALIDATION_RATE,
-    )
-    mean, std = pixel_mean_std(train_set)
-    test_data = normalize(dataset=test, mean=mean, std=std)
-    test_loader = DataLoader(
-        test_data,
-        batch_size=EVALUATION_BATCH_SIZE,
-    )
+    device = get_device()
+    test_loader = prepare_test_loader()
 
     model = load_model(
         hidden_layers=HIDDEN_LAYERS,

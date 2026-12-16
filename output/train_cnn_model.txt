@@ -2,31 +2,27 @@ device: cuda
 epochs=20 batch=64 lr=0.1
 
 == cnn ==
-epoch   1  train=0.3117  validation=0.0715
-epoch   2  train=0.0656  validation=0.0526
-epoch   3  train=0.0453  validation=0.0543
-epoch   4  train=0.0354  validation=0.0415
-epoch   5  train=0.0275  validation=0.0409
-epoch   6  train=0.0223  validation=0.0354
-epoch   7  train=0.0192  validation=0.0383
-epoch   8  train=0.0158  validation=0.0365
-epoch   9  train=0.0129  validation=0.0404
-epoch  10  train=0.0107  validation=0.0384
-epoch  11  train=0.0091  validation=0.0586
-epoch  12  train=0.0071  validation=0.0438
-epoch  13  train=0.0078  validation=0.0407
-epoch  14  train=0.0059  validation=0.0422
-epoch  15  train=0.0053  validation=0.0363
-epoch  16  train=0.0033  validation=0.0392
-epoch  17  train=0.0054  validation=0.0548
-epoch  18  train=0.0049  validation=0.0879
-epoch  19  train=0.0053  validation=0.0440
-epoch  20  train=0.0023  validation=0.0375
+epoch   1  train=0.3107  validation=0.0705
+epoch   2  train=0.0650  validation=0.0505
+epoch   3  train=0.0450  validation=0.0533
+epoch   4  train=0.0359  validation=0.0460
+epoch   5  train=0.0272  validation=0.0436
+epoch   6  train=0.0220  validation=0.0352
+epoch   7  train=0.0199  validation=0.0405
+epoch   8  train=0.0157  validation=0.0496
+epoch   9  train=0.0137  validation=0.0356
+epoch  10  train=0.0110  validation=0.0378
+epoch  11  train=0.0088  validation=0.0790
+epoch  12  train=0.0068  validation=0.0417
+epoch  13  train=0.0076  validation=0.0392
+epoch  14  train=0.0074  validation=0.0412
+epoch  15  train=0.0066  validation=0.0494
+epoch  16  train=0.0067  validation=0.0392
+epoch  17  train=0.0034  validation=0.0380
+epoch  18  train=0.0022  validation=0.0390
+epoch  19  train=0.0018  validation=0.0511
+epoch  20  train=0.0029  validation=0.0422
 
 == summary (validation) ==
-parameters:      61706
-final val. loss: 0.0375
-min val. loss:   0.0354
-min @ epoch:     6
-accuracy:        0.9932
-training time:   15.1s
+model            params  final val. loss     min  @ep     acc   time
+cnn               61706           0.0422  0.0352    6  0.9908  14.9s

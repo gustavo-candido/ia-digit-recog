@@ -6,22 +6,6 @@ import numpy as np
 from pathlib import Path
 from PIL import Image
 from .constants import IMAGE_SIZE, MAX_PIXEL_VALUE
-from .dataset import get_sample
-
-def pixel_color(value, layer):
-    return f"\x1b[{layer};2;{value};{value};{value}m"
-
-def render_image(img):
-    lines = []
-    for row in range(0, img.shape[0], 2):
-        top = img[row]
-        bottom = img[row + 1]
-        cells = [
-            pixel_color(t, 38) + pixel_color(b, 48) + "▀"
-            for t, b in zip(top, bottom)
-        ]
-        lines.append("".join(cells) + "\x1b[0m")
-    return "\n".join(lines)
 
 def save_png(images, path, scale=4, gap=2):
     separator = np.full(
@@ -37,16 +21,6 @@ def save_png(images, path, scale=4, gap=2):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     picture = Image.fromarray(strip)
     picture.resize((strip.shape[1] * scale, strip.shape[0] * scale), Image.NEAREST).save(path)
-
-def print_imgs(dataset, indices, path):
-    samples = [get_sample(dataset, i) for i in indices]
-
-    rendered = [render_image(img).split("\n") for img, _ in samples]
-    for row in zip(*rendered):
-        print("  ".join(row))
-    print("  ".join(f"{label:^{IMAGE_SIZE}}" for _, label in samples))
-
-    save_png([img for img, _ in samples], path)
 
 def plot_losses(
     train_losses: list[float],

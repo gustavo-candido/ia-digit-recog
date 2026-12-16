@@ -6,20 +6,15 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/tests/test_mlp.py
+# python -m src.tests.test_mlp
 #
 # OUTPUT:
 # Architecture details on the terminal.
 #
 # PARAMETERS:
 # None.
-import sys
-from pathlib import Path
-
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 import torch
-from utils.mlp import MLP, count_parameters
+from src.utils.mlp import MLP, count_parameters
 
 def main():
     fake_batch = torch.randn(4, 1, 28, 28)

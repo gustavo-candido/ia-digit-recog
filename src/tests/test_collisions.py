@@ -5,21 +5,16 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/tests/test_collisions.py
+# python -m src.tests.test_collisions
 #
 # OUTPUT:
 # A message on the terminal saying whether collisions exist.
 #
 # PARAMETERS:
 # None.
-import sys
-from pathlib import Path
-
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 import hashlib
 import torch
-from utils.dataset import load_data
+from src.utils.dataset import load_data
 
 def image_hash(img):
     return hashlib.sha256(img.numpy().tobytes()).hexdigest()

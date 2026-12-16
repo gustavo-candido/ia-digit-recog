@@ -5,7 +5,7 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/script/train_mlp_models.py
+# python -m src.script.train_mlp_models
 #
 # OUTPUT:
 # output/train_mlp_models.txt - loss per epoch and summary
@@ -23,30 +23,25 @@
 #
 # NOTE:
 # The test set is not used here.
-import sys
-from pathlib import Path
-
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
-from utils.dataset import (
+from src.utils.dataset import (
     load_data,
     normalize,
     pixel_mean_std,
     split_validation_set,
 )
-from utils.display import plot_losses
-from utils.metrics import accuracy, confusion_matrix
-from utils.mlp import (
+from src.utils.display import plot_losses
+from src.utils.metrics import accuracy, confusion_matrix
+from src.utils.mlp import (
     MLP,
     architecture_name,
     count_parameters,
 )
-from utils.train import predict, train_model
-from utils.output import write_output
-from utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
+from src.utils.train import predict, train_model
+from src.utils.output import write_output
+from src.utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
 
 SEED = 667
 EPOCHS = 20

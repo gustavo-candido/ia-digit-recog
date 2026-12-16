@@ -6,7 +6,7 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/script/describe_dataset.py
+# python -m src.script.describe_dataset
 #
 # OUTPUT:
 # output/describe_dataset.txt - tables and statistics.
@@ -17,13 +17,8 @@
 #
 # NOTE:
 # MNIST is downloaded into data/ on the first run.
-import sys
-from pathlib import Path
-
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
-from utils.display import print_imgs, save_png
-from utils.dataset import (
+from src.utils.display import print_imgs, save_png
+from src.utils.dataset import (
     get_sample,
     load_data,
     digit_freq,
@@ -34,8 +29,8 @@ from utils.dataset import (
     ModelDataDTO,
     DataStatsDTO,
 )
-from utils.output import write_output
-from utils.paths import IMG_DIR, OUTPUT_DIR
+from src.utils.output import write_output
+from src.utils.paths import IMG_DIR, OUTPUT_DIR
 
 def print_digits_frequencies(
     train_counts: list[int],

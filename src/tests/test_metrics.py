@@ -5,20 +5,15 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/tests/test_metrics.py
+# python -m src.tests.test_metrics
 #
 # OUTPUT:
 # One line per metric on the terminal, ending in ok or FAIL.
 #
 # PARAMETERS:
 # None.
-import sys
-from pathlib import Path
-
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 import torch
-from utils.metrics import (
+from src.utils.metrics import (
     accuracy,
     confusion_matrix,
     f1_per_class,

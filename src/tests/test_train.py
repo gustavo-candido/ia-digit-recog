@@ -5,7 +5,7 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/tests/test_train.py
+# python -m src.tests.test_train
 #
 # OUTPUT:
 # Loss per epoch and test metrics on the terminal.
@@ -16,21 +16,16 @@
 # NOTE:
 # This is only a check that training works. The real
 # experiment is train_mlp_models.py.
-import sys
-from pathlib import Path
-
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 import torch
 from torch import nn
 from torch.utils.data import DataLoader, Subset
-from utils.dataset import (
+from src.utils.dataset import (
     load_data,
     normalize,
     pixel_mean_std,
     split_validation_set,
 )
-from utils.metrics import (
+from src.utils.metrics import (
     ModelMetricsDTO,
     accuracy,
     confusion_matrix,
@@ -39,8 +34,12 @@ from utils.metrics import (
     precision_per_class,
     recall_per_class,
 )
-from utils.mlp import MLP
-from utils.train import evaluate_loss, predict, train_model
+from src.utils.mlp import MLP
+from src.utils.train import (
+    evaluate_loss,
+    predict,
+    train_model,
+)
 
 def main():
     use_cuda = torch.cuda.is_available()

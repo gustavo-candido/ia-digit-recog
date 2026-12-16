@@ -5,7 +5,7 @@
 #
 # EXECUTION:
 # From the project root directory ('/'), execute:
-# python code/script/evaluate_mlp_model.py
+# python -m src.script.evaluate_mlp_model
 #
 # OUTPUT:
 # output/evaluate_mlp_model.txt - test metrics.
@@ -20,21 +20,17 @@
 # NOTE:
 # Requires the weights saved by train_mlp_models.py.
 # Run it only once the architecture is chosen.
-import sys
 from pathlib import Path
-
-sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 import torch
 from torch.utils.data import DataLoader
-from utils.dataset import (
+from src.utils.dataset import (
     load_data,
     normalize,
     pixel_mean_std,
     split_validation_set,
 )
-from utils.display import plot_confusion
-from utils.metrics import (
+from src.utils.display import plot_confusion
+from src.utils.metrics import (
     ModelMetricsDTO,
     accuracy,
     confusion_matrix,
@@ -44,14 +40,14 @@ from utils.metrics import (
     precision_per_class,
     recall_per_class,
 )
-from utils.mlp import (
+from src.utils.mlp import (
     MLP,
     architecture_name,
     count_parameters,
 )
-from utils.train import predict
-from utils.output import write_output
-from utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
+from src.utils.train import predict
+from src.utils.output import write_output
+from src.utils.paths import IMG_DIR, MODELS_DIR, OUTPUT_DIR
 
 HIDDEN_LAYERS = [784, 128]
 MODEL_NAME = architecture_name(HIDDEN_LAYERS)

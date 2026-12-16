@@ -7,15 +7,18 @@
 # From the project root directory ('/'), execute:
 # python -m src.script.evaluate_mlp_model
 #
-# OUTPUT:
-# output/evaluate_mlp_model.txt - test metrics.
-# img/confusion_<model>.png - test confusion matrix.
-#
 # CONFIG:
-# Choose model is hardcoded on the variables below:
+# You can provide another architecture by changing the variable
+# indicated after generating the weights with train_mlp_models.py.
+# The train_mlp_models.txt can give of some data about the other
+# models available after run the script above.
 # HIDDEN_LAYERS - hidden layer sizes of the chosen model.
 #                 The weights are read from models/ using
 #                 the same name train_mlp_models.py saved.
+#
+# OUTPUT:
+# output/evaluate_mlp_model.txt - test metrics.
+# img/confusion_<model>.png - test confusion matrix.
 #
 # NOTE:
 # Requires the weights saved by train_mlp_models.py.
@@ -29,8 +32,9 @@ from src.utils.experiment import (
 from src.utils.mlp import MLP, architecture_name
 from src.utils.output import write_output
 from src.utils.paths import OUTPUT_DIR
+from src.utils.constants import TOP_MODEL_HIDDEN_LAYERS
 
-HIDDEN_LAYERS = [784, 128]
+HIDDEN_LAYERS = TOP_MODEL_HIDDEN_LAYERS
 MODEL_NAME = architecture_name(HIDDEN_LAYERS)
 
 def main():

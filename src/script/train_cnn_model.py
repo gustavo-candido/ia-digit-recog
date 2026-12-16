@@ -7,20 +7,19 @@
 # From the project root directory ('/'), execute:
 # python -m src.script.train_cnn_model
 #
+# CONFIG:
+# The parameters are hardcoded on the variables below,
+# just change from the defaults as you wish for a custom run:
+# SEED          - seed for initial weights and batch order.
+# EPOCHS        - number of training epochs.
+# BATCH_SIZE    - images per SGD step.
+# LEARNING_RATE - SGD step size.
+#
 # OUTPUT:
 # output/train_cnn_model.txt - loss per epoch and summary,
 #   also shown on the terminal while training.
 # img/loss_cnn.png - train/validation loss curves.
 # models/cnn.pt    - trained weights.
-#
-# CONFIG:
-# The variables below the imports. They start with the
-# project defaults from src/utils/constants.py; overwrite
-# them here to experiment with this script only.
-# SEED          - seed for initial weights and batch order.
-# EPOCHS        - number of training epochs.
-# BATCH_SIZE    - images per SGD step.
-# LEARNING_RATE - SGD step size.
 #
 # NOTE:
 # The test set is not used here.

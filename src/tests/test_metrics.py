@@ -9,9 +9,6 @@
 #
 # OUTPUT:
 # One line per metric on the terminal, ending in ok or FAIL.
-#
-# PARAMETERS:
-# None.
 import torch
 from src.utils.metrics import (
     accuracy,

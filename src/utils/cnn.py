@@ -6,7 +6,7 @@ from .constants import (
     NUM_CLASSES,
 )
 
-# Hyperparameters:
+# Hyperparameters (REF: LeNet-5, LeCun et al. (1998)):
 POOL_SIZE = 2
 KERNEL_SIZE = 5
 CONV_L1_FILTERS = 6
@@ -14,7 +14,6 @@ CONV_L2_FILTERS = 16
 HIDDEN_L1_SIZE = 120
 HIDDEN_L2_SIZE = 84
 SAME_SIZE_PADDING = KERNEL_SIZE // 2
-
 
 class CNN(nn.Module):
     def __init__(self):

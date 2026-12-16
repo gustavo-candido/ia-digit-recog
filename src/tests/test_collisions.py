@@ -6,12 +6,6 @@
 # EXECUTION:
 # From the project root directory ('/'), execute:
 # python -m src.tests.test_collisions
-#
-# OUTPUT:
-# A message on the terminal saying whether collisions exist.
-#
-# PARAMETERS:
-# None.
 import hashlib
 import torch
 from src.utils.dataset import load_data

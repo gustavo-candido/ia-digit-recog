@@ -7,19 +7,20 @@
 # From the project root directory ('/'), execute:
 # python -m src.script.train_mlp_models
 #
-# OUTPUT:
-# output/train_mlp_models.txt - loss per epoch and summary
-#   table, also shown on the terminal while training.
-# img/loss_<model>.png - train/validation loss curves.
-# models/<model>.pt    - trained weights of each model.
-#
 # CONFIG:
-# The training parameters are hardcoded on the variables below:
+# The parameters are hardcoded on the variables below,
+# just change from the defaults as you wish for a custom run:
 # SEED          - seed for initial weights and batch order.
 # EPOCHS        - number of training epochs.
 # BATCH_SIZE    - images per SGD step.
 # LEARNING_RATE - SGD step size.
 # CANDIDATES    - hidden layer sizes of each architecture.
+#
+# OUTPUT:
+# output/train_mlp_models.txt - loss per epoch and summary
+#   table, also shown on the terminal while training.
+# img/loss_<model>.png - train/validation loss curves.
+# models/<model>.pt    - trained weights of each model.
 #
 # NOTE:
 # The test set is not used here.

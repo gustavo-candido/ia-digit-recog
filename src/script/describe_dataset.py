@@ -14,7 +14,7 @@
 #
 # NOTE:
 # MNIST is downloaded into data/ on the first run.
-from src.utils.display import print_imgs, save_png
+from src.utils.display import save_png
 from src.utils.dataset import (
     get_sample,
     load_data,
